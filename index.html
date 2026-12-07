@@ -1,0 +1,605 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Shivajee Fast Food</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap">
+
+<style>
+/* Layout: full-bleed hero, content sections, sticky nav */
+:root {
+  --bg: #FAFAF8;
+  --bg2: #F2EFE9;
+  --fg: #1A1208;
+  --fg2: #5C4A2A;
+  --accent: #C0392B;
+  --accent2: #E8A020;
+  --gold: #D4A843;
+  --card: #FFFFFF;
+  --border: #E5DDD0;
+  --hero-bg: #1A0A05;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #150D05;
+    --bg2: #1E1208;
+    --fg: #F5EDD8;
+    --fg2: #C8A870;
+    --accent: #E84D3D;
+    --accent2: #F0B040;
+    --gold: #D4A843;
+    --card: #22160A;
+    --border: #3A2810;
+    --hero-bg: #0D0602;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #150D05;
+  --bg2: #1E1208;
+  --fg: #F5EDD8;
+  --fg2: #C8A870;
+  --accent: #E84D3D;
+  --accent2: #F0B040;
+  --gold: #D4A843;
+  --card: #22160A;
+  --border: #3A2810;
+  --hero-bg: #0D0602;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 100;
+  background: var(--hero-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem max(20px, env(safe-area-inset-left, 0px));
+  gap: 1rem;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 110;
+  background: var(--hero-bg);
+}
+.nav-brand {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+.nav-links a {
+  color: #D4B896;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; color: var(--gold); font-size: 1.5rem; line-height: 1; }
+
+/* HERO */
+.hero {
+  background: var(--hero-bg);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding: calc(env(safe-area-inset-top, 0px) + 5rem) max(20px, env(safe-area-inset-left, 0px)) 5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(192,57,43,0.18) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 40% at 80% 20%, rgba(212,168,67,0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(192,57,43,0.25);
+  border: 1px solid rgba(192,57,43,0.5);
+  color: var(--accent2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.9rem;
+  border-radius: 2rem;
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 900;
+  color: #F5EDD8;
+  line-height: 1.1;
+  text-wrap: balance;
+  margin-bottom: 1rem;
+}
+.hero h1 span { color: var(--gold); }
+.hero-sub {
+  font-size: 1.1rem;
+  color: #A89070;
+  max-width: 500px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.85rem 2rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+.hero-cta:hover { background: #A93025; transform: translateY(-1px); }
+.hero-cta svg { width: 18px; height: 18px; }
+
+/* SECTION WRAPPER */
+.section {
+  padding: 4rem max(20px, env(safe-area-inset-left, 0px));
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.section-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--fg);
+  text-wrap: balance;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.section-desc {
+  color: var(--fg2);
+  font-size: 1rem;
+  max-width: 580px;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+}
+
+/* ABOUT / STATS STRIP */
+.stats-strip {
+  background: var(--bg2);
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding: 2.5rem max(20px, env(safe-area-inset-left, 0px));
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.stat {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+}
+.stat-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  display: block;
+}
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--fg2);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  margin-top: 0.25rem;
+}
+
+/* MENU */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+.menu-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.menu-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+.menu-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  background: var(--bg2);
+}
+.menu-body { padding: 1rem 1.1rem 1.2rem; }
+.menu-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 0.3rem;
+}
+.menu-desc { font-size: 0.85rem; color: var(--fg2); line-height: 1.55; margin-bottom: 0.75rem; }
+.menu-footer { display: flex; align-items: center; justify-content: space-between; }
+.menu-price { font-weight: 700; font-size: 1rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.menu-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.25rem;
+  background: rgba(192,57,43,0.1);
+  color: var(--accent);
+}
+.menu-tag.veg { background: rgba(34,139,34,0.12); color: #1E7D1E; }
+
+/* WHY US */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+.why-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+}
+.why-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+.why-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem; font-weight: 700; color: var(--fg); margin-bottom: 0.4rem; }
+.why-text { font-size: 0.875rem; color: var(--fg2); line-height: 1.6; }
+
+/* INFO STRIP */
+.info-strip {
+  background: var(--bg2);
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding: 3rem max(20px, env(safe-area-inset-left, 0px));
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.info-item { display: flex; gap: 1rem; align-items: flex-start; }
+.info-icon {
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  border-radius: 0.75rem;
+  background: rgba(192,57,43,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.info-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg2); margin-bottom: 0.2rem; }
+.info-value { font-size: 0.95rem; color: var(--fg); font-weight: 500; line-height: 1.5; }
+
+/* UDYAM BADGE */
+.udyam-section {
+  background: linear-gradient(135deg, #1A0A05 0%, #2A1005 100%);
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding: 3rem max(20px, env(safe-area-inset-left, 0px));
+  text-align: center;
+}
+.udyam-box {
+  display: inline-block;
+  border: 1.5px solid var(--gold);
+  border-radius: 1rem;
+  padding: 2rem 2.5rem;
+  max-width: 480px;
+  width: 100%;
+}
+.udyam-title { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.75rem; }
+.udyam-num { font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; color: #F5EDD8; font-weight: 700; margin-bottom: 0.5rem; font-variant-numeric: tabular-nums; }
+.udyam-meta { font-size: 0.85rem; color: #A89070; line-height: 1.7; }
+
+/* FOOTER */
+footer {
+  background: var(--hero-bg);
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding: 2.5rem max(20px, env(safe-area-inset-left, 0px));
+  text-align: center;
+}
+.footer-brand { font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; color: var(--gold); font-weight: 700; margin-bottom: 0.4rem; }
+.footer-addr { font-size: 0.85rem; color: #A89070; line-height: 1.7; margin-bottom: 0.75rem; }
+.footer-copy { font-size: 0.75rem; color: #6B5540; border-top: 1px solid #2A1A0A; padding-top: 1rem; margin-top: 1rem; }
+
+/* DIVIDER */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0 max(20px, env(safe-area-inset-left, 0px));
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--hero-bg); padding: 1rem max(20px, env(safe-area-inset-left, 0px)); gap: 1rem; }
+  .nav-toggle { display: block; }
+  .menu-img { font-size: 2.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-card, .hero-cta { transition: none; }
+}
+</style>
+
+<!-- STICKY NAV -->
+<nav>
+  <span class="nav-brand">Shivajee Fast Food</span>
+  <ul class="nav-links" id="navlinks">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+  </ul>
+  <button class="nav-toggle" id="navtoggle" aria-label="Toggle menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🍽 Est. 2026 · Munger, Bihar</div>
+  <h1>Fresh, Fast &amp;<br><span>Flavourful</span></h1>
+  <p class="hero-sub">Delicious fast food crafted with care in the heart of Laldarwaza, Munger. Quick bites, great taste, every time.</p>
+  <a class="hero-cta" href="#menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    View Our Menu
+  </a>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Fresh Ingredients</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">Fast</span>
+      <span class="stat-label">Quick Service</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">GOI</span>
+      <span class="stat-label">MSME Registered</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">2026</span>
+      <span class="stat-label">Year Founded</span>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="section" id="menu">
+  <div class="section-label">Our Specialities</div>
+  <h2 class="section-title">What We Serve</h2>
+  <p class="section-desc">Hot, fresh food made to order — from crispy snacks to hearty meals. Everything served with a smile.</p>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-img">🍔</div>
+      <div class="menu-body">
+        <div class="menu-name">Veg Burger</div>
+        <div class="menu-desc">Crispy patty, fresh veggies &amp; house sauce in a soft bun.</div>
+        <div class="menu-footer">
+          <span class="menu-price">₹60</span>
+          <span class="menu-tag veg">Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🌮</div>
+      <div class="menu-body">
+        <div class="menu-name">Kathi Roll</div>
+        <div class="menu-desc">Spiced filling wrapped in a fresh paratha with chutney.</div>
+        <div class="menu-footer">
+          <span class="menu-price">₹50</span>
+          <span class="menu-tag veg">Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🍟</div>
+      <div class="menu-body">
+        <div class="menu-name">Masala Fries</div>
+        <div class="menu-desc">Golden crispy fries tossed in tangy chaat masala.</div>
+        <div class="menu-footer">
+          <span class="menu-price">₹40</span>
+          <span class="menu-tag veg">Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🥪</div>
+      <div class="menu-body">
+        <div class="menu-name">Club Sandwich</div>
+        <div class="menu-desc">Layered sandwich with veggies, cheese &amp; green chutney.</div>
+        <div class="menu-footer">
+          <span class="menu-price">₹70</span>
+          <span class="menu-tag veg">Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🍜</div>
+      <div class="menu-body">
+        <div class="menu-name">Veg Noodles</div>
+        <div class="menu-desc">Stir-fried noodles with seasonal vegetables &amp; spices.</div>
+        <div class="menu-footer">
+          <span class="menu-price">₹80</span>
+          <span class="menu-tag veg">Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🥤</div>
+      <div class="menu-body">
+        <div class="menu-name">Cold Drinks &amp; Shakes</div>
+        <div class="menu-desc">Chilled beverages &amp; thick shakes to wash it all down.</div>
+        <div class="menu-footer">
+          <span class="menu-price">₹30+</span>
+          <span class="menu-tag veg">Veg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- WHY US -->
+<section class="section" id="about">
+  <div class="section-label">Why Choose Us</div>
+  <h2 class="section-title">The Shivajee Difference</h2>
+  <p class="section-desc">A proudly local business registered under Government of India's MSME scheme, serving the people of Munger.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🔥</div>
+      <div class="why-title">Fresh Every Day</div>
+      <p class="why-text">Every dish is prepared fresh to order using quality ingredients sourced daily.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚡</div>
+      <div class="why-title">Quick Service</div>
+      <p class="why-text">We respect your time. Hot food served fast without compromising on taste.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <div class="why-title">Affordable Prices</div>
+      <p class="why-text">Great flavour at pocket-friendly prices for everyone in the community.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏅</div>
+      <div class="why-title">Govt. Registered</div>
+      <p class="why-text">Officially registered Micro Enterprise under India's Udyam / MSME scheme.</p>
+    </div>
+  </div>
+</section>
+
+<!-- UDYAM BADGE -->
+<div class="udyam-section">
+  <div class="udyam-box">
+    <div class="udyam-title">🏛 Udyam Registered Enterprise</div>
+    <div class="udyam-num">UDYAM-BR-22-0030828</div>
+    <div class="udyam-meta">
+      Micro Enterprise · Services · NIC 56102<br>
+      Cafeterias &amp; Fast Food Restaurants<br>
+      Registered: 28 November 2026
+    </div>
+  </div>
+</div>
+
+<!-- VISIT -->
+<section class="section" id="visit"></section>
+<div class="info-strip">
+  <div class="section-label" style="text-align:center;margin-bottom:1.5rem;">Find Us</div>
+  <div class="info-grid">
+    <div class="info-item">
+      <div class="info-icon">📍</div>
+      <div>
+        <div class="info-label">Address</div>
+        <div class="info-value">Kamaldev Maharaj, Laldarwaza City<br>Ward No. 02, Munger – 811201<br>Bihar, India</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📞</div>
+      <div>
+        <div class="info-label">Phone</div>
+        <div class="info-value">7549141242</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">✉️</div>
+      <div>
+        <div class="info-label">Email</div>
+        <div class="info-value">kingsuhoo05@gmail.com</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">🕐</div>
+      <div>
+        <div class="info-label">Hours</div>
+        <div class="info-value">Open Daily<br>Morning to Evening</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Shivajee Fast Food</div>
+  <div class="footer-addr">
+    Kamaldev Maharaj, Laldarwaza City, Ward No. 02<br>
+    Munger, Bihar – 811201
+  </div>
+  <div class="footer-copy">
+    © 2026 Shivajee Fast Food · MSME Reg. UDYAM-BR-22-0030828
+  </div>
+</footer>
+
+<script>
+const toggle = document.getElementById('navtoggle');
+const links = document.getElementById('navlinks');
+toggle.addEventListener('click', () => {
+  links.classList.toggle('open');
+  toggle.textContent = links.classList.contains('open') ? '✕' : '☰';
+});
+// Close on link click
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  links.classList.remove('open');
+  toggle.textContent = '☰';
+}));
+</script>
+
+</body></html>
